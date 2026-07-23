@@ -1,0 +1,286 @@
+@import url('https://fonts.googleapis.com/css2?family=Overpass:wght@300;400;600;700;800;900&family=Lustria&family=DM+Sans:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Overpass", "DM Sans", Arial, sans-serif;
+  --font-serif: "Lustria", serif;
+  --font-mono: ui-monospace, SFMono-Regular, monospace;
+}
+
+/* -------------------------------------------------------------
+   Falah Welfare Network - Global Theme & Canvas Configuration
+   - Website Background: #FFFAF5
+   - Primary Crimson Accent: #C00000
+   - Sharp borders globally
+   - Action Buttons & Cards Stroke to Solid #C00000 Fill Hover Effect
+   ------------------------------------------------------------- */
+
+/* 1. Global Sharp Borders */
+*, *::before, *::after {
+  border-radius: 0px !important;
+}
+
+/* 2. Body & Website Canvas Background */
+body, html, #root {
+  background-color: #FFFAF5 !important;
+  color: #4a3e3d !important;
+  font-family: "Overpass", "DM Sans", Arial, sans-serif !important;
+  font-weight: 300 !important;
+  line-height: 1.8 !important;
+}
+
+/* Page section backgrounds set to #FFFAF5 */
+.bg-white,
+.bg-\[\#FFFBF0\],
+.bg-\[\#F6F1E8\],
+.bg-\[\#fff1e0\],
+.bg-\[\#fff7ee\],
+.bg-\[\#EFE7DA\],
+.bg-\[\#fafafa\],
+.bg-slate-50 {
+  background-color: #FFFAF5 !important;
+}
+
+/* Preserve dark hero section and modal overlay backgrounds */
+section#hero,
+.bg-black,
+.bg-slate-900,
+.bg-stone-900,
+.bg-stone-950 {
+  background-color: #0d0d0d !important;
+}
+
+/* 3. TARGETED ACTION BUTTON STYLING (Default: transparent background with stroke, Hover: transparent fill) */
+.btn-popular-causes {
+  position: relative;
+  background-color: transparent !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 0 !important;
+  font-weight: 700 !important;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-popular-causes-3sides {
+  stroke-dasharray: 0 300;
+  stroke-dashoffset: 0;
+  transition: stroke-dasharray 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-popular-causes:hover {
+  background-color: transparent !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 20px rgba(192, 0, 0, 0.2) !important;
+}
+
+.btn-popular-causes:hover .btn-popular-causes-3sides {
+  stroke-dasharray: 300 300;
+}
+
+.btn-action,
+.btn-primary,
+.cta-button {
+  background-color: #FFFCF8 !important;
+  border: 2px solid #C00000 !important;
+  color: #C00000 !important;
+  font-weight: 700 !important;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-action:hover,
+.btn-primary:hover,
+.cta-button:hover {
+  background-color: #C00000 !important;
+  border-color: #C00000 !important;
+  color: #FFFCF8 !important;
+  box-shadow: 0 8px 24px rgba(192, 0, 0, 0.3) !important;
+}
+
+.btn-action:hover *,
+.btn-primary:hover *,
+.cta-button:hover * {
+  color: #FFFCF8 !important;
+  fill: currentColor;
+}
+
+/* 4. TARGETED CARD STYLING (Default: #FFFCF8 with stroke, Hover: #C00000 fill) */
+.welfare-card,
+.initiative-card,
+.event-card {
+  background-color: #FFFCF8 !important;
+  border: 2px solid #C00000 !important;
+  color: #1a1a1a !important;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  box-shadow: 0 4px 12px rgba(192, 0, 0, 0.08) !important;
+}
+
+/* Card Hover State -> Solid Crimson #C00000 fill */
+.welfare-card:hover,
+.initiative-card:hover,
+.event-card:hover {
+  background-color: #C00000 !important;
+  border-color: #C00000 !important;
+  color: #FFFCF8 !important;
+  box-shadow: 0 16px 40px rgba(192, 0, 0, 0.35) !important;
+}
+
+/* Smoothly transition child text and icons inside hovered card to #FFFCF8 (excluding .btn-card-inner and its children) */
+.welfare-card:hover h1, .welfare-card:hover h2, .welfare-card:hover h3, .welfare-card:hover h4,
+.welfare-card:hover p, .welfare-card:hover span:not(.btn-card-inner):not(.btn-card-inner *), .welfare-card:hover div:not(.no-hover-change):not(.btn-card-inner):not(.btn-card-inner *),
+.initiative-card:hover h1, .initiative-card:hover h2, .initiative-card:hover h3, .initiative-card:hover h4,
+.initiative-card:hover p, .initiative-card:hover span:not(.btn-card-inner):not(.btn-card-inner *), .initiative-card:hover div:not(.no-hover-change):not(.btn-card-inner):not(.btn-card-inner *),
+.event-card:hover h1, .event-card:hover h2, .event-card:hover h3, .event-card:hover h4,
+.event-card:hover p, .event-card:hover span:not(.btn-card-inner):not(.btn-card-inner *), .event-card:hover div:not(.no-hover-change):not(.btn-card-inner):not(.btn-card-inner *) {
+  color: #FFFCF8 !important;
+}
+
+.welfare-card:hover svg:not(.btn-card-inner *),
+.initiative-card:hover svg:not(.btn-card-inner *),
+.event-card:hover svg:not(.btn-card-inner *) {
+  color: #FFFCF8 !important;
+  stroke: #FFFCF8 !important;
+}
+
+.welfare-card:hover .cause-progress-fill,
+.initiative-card:hover .cause-progress-fill,
+.event-card:hover .cause-progress-fill {
+  background-color: #ffffff !important;
+}
+
+/* Buttons and top-left badges inside cards (Default before hover: RED background, WHITE text) */
+.btn-card-inner,
+.welfare-card .btn-card-inner,
+.initiative-card .btn-card-inner,
+.event-card .btn-card-inner,
+.bento-card .btn-card-inner {
+  background-color: #C00000 !important;
+  border: 2px solid #C00000 !important;
+  color: #ffffff !important;
+}
+
+.btn-card-inner *,
+.btn-card-inner svg,
+.welfare-card .btn-card-inner *,
+.initiative-card .btn-card-inner *,
+.event-card .btn-card-inner *,
+.bento-card .btn-card-inner * {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+/* Card inner buttons & top-left badges ON HOVER (of button OR card): Invert to WHITE background, RED text */
+.btn-card-inner:hover,
+.welfare-card:hover .btn-card-inner,
+.welfare-card:hover div.btn-card-inner,
+.welfare-card:hover span.btn-card-inner,
+.welfare-card:hover button.btn-card-inner,
+.initiative-card:hover .btn-card-inner,
+.initiative-card:hover div.btn-card-inner,
+.initiative-card:hover span.btn-card-inner,
+.initiative-card:hover button.btn-card-inner,
+.event-card:hover .btn-card-inner,
+.event-card:hover div.btn-card-inner,
+.event-card:hover span.btn-card-inner,
+.event-card:hover button.btn-card-inner,
+.bento-card:hover .btn-card-inner,
+.bento-card:hover div.btn-card-inner,
+.bento-card:hover span.btn-card-inner,
+.bento-card:hover button.btn-card-inner {
+  background-color: #ffffff !important;
+  color: #C00000 !important;
+  border-color: #ffffff !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2) !important;
+}
+
+.btn-card-inner:hover *,
+.btn-card-inner:hover span,
+.btn-card-inner:hover svg,
+.welfare-card:hover .btn-card-inner *,
+.welfare-card:hover .btn-card-inner span,
+.welfare-card:hover .btn-card-inner svg,
+.initiative-card:hover .btn-card-inner *,
+.initiative-card:hover .btn-card-inner span,
+.initiative-card:hover .btn-card-inner svg,
+.event-card:hover .btn-card-inner *,
+.event-card:hover .btn-card-inner span,
+.event-card:hover .btn-card-inner svg,
+.bento-card:hover .btn-card-inner *,
+.bento-card:hover .btn-card-inner span,
+.bento-card:hover .btn-card-inner svg {
+  color: #C00000 !important;
+  stroke: #C00000 !important;
+}
+
+/* 5. MODAL DIALOGS & FORMS (Solid #FFFAF5 for crisp legibility) */
+.modal-box,
+form.bg-white,
+div[role="dialog"] {
+  background-color: #FFFAF5 !important;
+  border: 1px solid #e6dacb !important;
+}
+
+/* 6. Form Controls & Inputs */
+input, select, textarea {
+  background-color: #ffffff !important;
+  border: 1px solid #e6dacb !important;
+  color: #4a3e3d !important;
+  padding: 12px 24px !important;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none !important;
+  box-shadow: 0 0 0 2px rgba(192, 0, 0, 0.2) !important;
+  border-color: #C00000 !important;
+}
+
+/* Accent text */
+.text-\[\#c00000\], .text-\[\#D86A4A\], .text-\[\#633B69\] {
+  color: #C00000 !important;
+}
+
+/* User Selection */
+::selection {
+  background-color: #C00000 !important;
+  color: #ffffff !important;
+}
+
+/* 7. Scroll Reveal Animations */
+@keyframes marqueeLeftToRight {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-marquee-left-to-right {
+  display: flex;
+  width: max-content;
+  animation: marqueeLeftToRight 30s linear infinite;
+}
+
+.animate-marquee-left-to-right:hover {
+  animation-play-state: paused;
+}
+
+.reveal-hidden {
+  opacity: 0 !important;
+  transform: translateY(24px) !important;
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  will-change: transform, opacity;
+}
+
+.reveal-visible {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+

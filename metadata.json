@@ -1,0 +1,6 @@
+{
+  "name": "Open Heart",
+  "description": "A high-fidelity, clean, and modern website for the charity organization inspired by Colorlib's Welfare theme, featuring an elegant Overpass typeface, a luxurious cream and crimson color palette, sharp borders, and interactive simulation elements.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
