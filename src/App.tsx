@@ -1113,6 +1113,15 @@ export default function App() {
               <li><button onClick={() => scrollToSection('causes')} className="hover:text-white transition-colors cursor-pointer text-left">Causes</button></li>
               <li><button onClick={() => scrollToSection('gallery')} className="hover:text-white transition-colors cursor-pointer text-left">Gallery</button></li>
               <li><button onClick={() => scrollToSection('events')} className="hover:text-white transition-colors cursor-pointer text-left">Events</button></li>
+              <li>
+                <a 
+                  href="/Case study - Falah Welfare Network.pdf" 
+                  download="Case study - Falah Welfare Network.pdf"
+                  className="hover:text-white transition-colors cursor-pointer text-left block"
+                >
+                  View Case Study
+                </a>
+              </li>
             </ul>
           </div>
 
